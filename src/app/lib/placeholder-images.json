@@ -1,0 +1,47 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-sewing",
+      "description": "Woman sewing a beautiful pink dress",
+      "imageUrl": "https://picsum.photos/seed/sew1/1200/600",
+      "imageHint": "sewing atelier"
+    },
+    {
+      "id": "pattern-dress",
+      "description": "Floral Summer Dress Pattern",
+      "imageUrl": "https://picsum.photos/seed/dress1/600/800",
+      "imageHint": "floral dress"
+    },
+    {
+      "id": "pattern-skirt",
+      "description": "Vintage A-Line Skirt Pattern",
+      "imageUrl": "https://picsum.photos/seed/skirt1/600/800",
+      "imageHint": "vintage skirt"
+    },
+    {
+      "id": "pattern-blouse",
+      "description": "Romantic Silk Blouse Pattern",
+      "imageUrl": "https://picsum.photos/seed/blouse1/600/800",
+      "imageHint": "silk blouse"
+    },
+    {
+      "id": "course-beginner",
+      "description": "Sewing for Absolute Beginners",
+      "imageUrl": "https://picsum.photos/seed/course1/800/450",
+      "imageHint": "sewing machine"
+    },
+    {
+      "id": "course-advanced",
+      "description": "Couture Finishing Techniques",
+      "imageUrl": "https://picsum.photos/seed/course2/800/450",
+      "imageHint": "needlework detail"
+    },
+    {
+      "id": "club-benefit",
+      "description": "Cozy sewing community gathering",
+      "imageUrl": "https://picsum.photos/seed/club1/1000/500",
+      "imageHint": "sewing community"
+    }
+  ]
+}
