@@ -27,19 +27,19 @@ export default function Academy() {
           <div className="space-y-4 max-w-3xl">
             <div className="inline-flex items-center space-x-2 text-accent font-bold tracking-wider text-xs uppercase">
               <Star className="h-4 w-4" />
-              <span>Learning Hub</span>
+              <span>Centro de Aprendizaje</span>
             </div>
-            <h1 className="text-5xl font-headline text-primary">Academy & Tutorials</h1>
+            <h1 className="text-5xl font-headline text-primary">Academia y Tutoriales</h1>
             <p className="text-lg text-muted-foreground">
-              Master your craft with step-by-step video tutorials. From beginner basics to haute couture techniques.
+              Domina tu arte con tutoriales en vídeo paso a paso. Desde conceptos básicos para principiantes hasta técnicas de alta costura.
             </p>
           </div>
           {!isPremium && (
             <div className="bg-secondary p-6 rounded-2xl border border-primary/10 max-w-sm">
-              <h3 className="font-bold mb-2">Want full access?</h3>
-              <p className="text-sm text-muted-foreground mb-4">Unlock premium tutorials and exclusive patterns with our membership.</p>
+              <h3 className="font-bold mb-2">¿Quieres acceso total?</h3>
+              <p className="text-sm text-muted-foreground mb-4">Desbloquea tutoriales premium y patrones exclusivos con nuestra membresía.</p>
               <Button asChild className="w-full rounded-2xl" size="sm">
-                <Link href="/club">Join The Club</Link>
+                <Link href="/club">Unirme al Club</Link>
               </Button>
             </div>
           )}
@@ -64,10 +64,10 @@ export default function Academy() {
                     <div className="bg-white/20 p-4 rounded-full mb-4">
                       <Lock className="h-8 w-8" />
                     </div>
-                    <h3 className="text-xl font-bold mb-2">Premium Tutorial</h3>
-                    <p className="text-sm opacity-90 mb-6">This content is exclusive for Club members.</p>
+                    <h3 className="text-xl font-bold mb-2">Tutorial Premium</h3>
+                    <p className="text-sm opacity-90 mb-6">Este contenido es exclusivo para miembros del Club.</p>
                     <Button asChild className="rounded-2xl px-8 bg-accent hover:bg-accent/90 border-none">
-                      <Link href="/club">Join to Watch</Link>
+                      <Link href="/club">Unirme para Ver</Link>
                     </Button>
                   </div>
                 ) : (
@@ -90,9 +90,9 @@ export default function Academy() {
                 </p>
                 <div className="flex items-center text-sm text-primary font-semibold">
                    {post.isPremiumOnly && !isPremium ? (
-                      <span className="flex items-center text-muted-foreground italic"><Lock className="h-4 w-4 mr-2" /> Content Locked</span>
+                      <span className="flex items-center text-muted-foreground italic"><Lock className="h-4 w-4 mr-2" /> Contenido bloqueado</span>
                    ) : (
-                      <span className="flex items-center group-hover:underline"><Play className="h-4 w-4 mr-2" /> Watch Tutorial</span>
+                      <span className="flex items-center group-hover:underline"><Play className="h-4 w-4 mr-2" /> Ver Tutorial</span>
                    )}
                 </div>
               </CardContent>

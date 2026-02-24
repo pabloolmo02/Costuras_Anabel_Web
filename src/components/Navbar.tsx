@@ -30,10 +30,10 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex md:items-center md:space-x-8">
-            <Link href="/shop" className="text-sm font-medium hover:text-primary transition-colors">Shop</Link>
-            <Link href="/academy" className="text-sm font-medium hover:text-primary transition-colors">Academy</Link>
+            <Link href="/shop" className="text-sm font-medium hover:text-primary transition-colors">Tienda</Link>
+            <Link href="/academy" className="text-sm font-medium hover:text-primary transition-colors">Academia</Link>
             <Link href="/club" className="text-sm font-medium flex items-center hover:text-primary transition-colors">
-              The Club <Crown className="ml-1 h-3 w-3 text-accent" />
+              El Club <Crown className="ml-1 h-3 w-3 text-accent" />
             </Link>
           </div>
 
@@ -57,13 +57,13 @@ export default function Navbar() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem className="font-medium">{user.displayName}</DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/admin">Admin Dashboard</Link></DropdownMenuItem>
-                  <DropdownMenuItem onClick={logout} className="text-destructive">Logout</DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link href="/admin">Panel Admin</Link></DropdownMenuItem>
+                  <DropdownMenuItem onClick={logout} className="text-destructive">Cerrar Sesión</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
               <Button onClick={login} size="sm" className="hidden sm:flex rounded-2xl">
-                <LogIn className="mr-2 h-4 w-4" /> Login
+                <LogIn className="mr-2 h-4 w-4" /> Acceder
               </Button>
             )}
 
@@ -81,11 +81,11 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="md:hidden bg-background border-b px-4 py-4 space-y-4">
-          <Link href="/shop" className="block text-lg font-medium" onClick={() => setIsMenuOpen(false)}>Shop</Link>
-          <Link href="/academy" className="block text-lg font-medium" onClick={() => setIsMenuOpen(false)}>Academy</Link>
-          <Link href="/club" className="block text-lg font-medium" onClick={() => setIsMenuOpen(false)}>The Club</Link>
+          <Link href="/shop" className="block text-lg font-medium" onClick={() => setIsMenuOpen(false)}>Tienda</Link>
+          <Link href="/academy" className="block text-lg font-medium" onClick={() => setIsMenuOpen(false)}>Academia</Link>
+          <Link href="/club" className="block text-lg font-medium" onClick={() => setIsMenuOpen(false)}>El Club</Link>
           {!user && (
-            <Button onClick={login} className="w-full rounded-2xl">Login with Google</Button>
+            <Button onClick={login} className="w-full rounded-2xl">Acceder con Google</Button>
           )}
         </div>
       )}

@@ -7,8 +7,8 @@ import Navbar from '@/components/Navbar';
 import {Toaster} from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: "Costuras Anabel | Sewing & Patterns",
-  description: 'Handmade sewing patterns and professional academy by Anabel.',
+  title: "Costuras Anabel | Costura y Patrones",
+  description: 'Patrones de costura hechos a mano y academia profesional por Anabel.',
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

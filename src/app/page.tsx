@@ -31,14 +31,14 @@ export default function Home() {
               Aprende a coser y crea tu propia moda
             </h1>
             <p className="text-lg text-muted-foreground max-w-md">
-              Discover unique sewing patterns and professional courses designed with love for artisanal spirits.
+              Descubre patrones de costura únicos y cursos profesionales diseñados con amor para espíritus artesanales.
             </p>
             <div className="flex space-x-4">
               <Button asChild size="lg" className="rounded-2xl px-8">
-                <Link href="/shop">Explore Shop</Link>
+                <Link href="/shop">Explorar Tienda</Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="rounded-2xl px-8 border-primary text-primary">
-                <Link href="/academy">Start Learning</Link>
+                <Link href="/academy">Empezar a Aprender</Link>
               </Button>
             </div>
           </div>
@@ -59,11 +59,11 @@ export default function Home() {
       <section className="container mx-auto px-4">
         <div className="flex justify-between items-end mb-10">
           <div>
-            <h2 className="text-3xl font-headline text-primary mb-2">Featured Patterns</h2>
-            <p className="text-muted-foreground">Our most loved creations for your next project.</p>
+            <h2 className="text-3xl font-headline text-primary mb-2">Patrones Destacados</h2>
+            <p className="text-muted-foreground">Nuestras creaciones más queridas para tu próximo proyecto.</p>
           </div>
           <Button asChild variant="link" className="text-accent font-semibold">
-            <Link href="/shop">View all shop →</Link>
+            <Link href="/shop">Ver toda la tienda →</Link>
           </Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -92,7 +92,7 @@ export default function Home() {
                   onClick={() => addToCart(product)}
                   className="w-full rounded-2xl bg-primary hover:bg-primary/90"
                 >
-                  Add to Cart
+                  Añadir al Carrito
                 </Button>
               </CardContent>
             </Card>
@@ -106,38 +106,38 @@ export default function Home() {
           <div className="flex-1 space-y-6">
             <div className="inline-flex items-center space-x-2 bg-white px-4 py-1 rounded-full text-accent text-sm font-bold shadow-sm">
               <Sparkles className="h-4 w-4" />
-              <span>THE CLUB MEMBERSHIP</span>
+              <span>MEMBRESÍA DEL CLUB</span>
             </div>
-            <h2 className="text-4xl font-headline text-primary">Join our Sewing Community</h2>
+            <h2 className="text-4xl font-headline text-primary">Únete a nuestra Comunidad</h2>
             <p className="text-lg text-muted-foreground">
-              Unlock exclusive benefits, download monthly patterns for free, and access advanced masterclasses in our private academy.
+              Desbloquea beneficios exclusivos, descarga patrones mensuales gratis y accede a clases magistrales en nuestra academia privada.
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <li className="flex items-center space-x-2">
                 <div className="bg-white p-1 rounded-full"><Scissors className="h-4 w-4 text-primary" /></div>
-                <span className="text-sm font-medium">Free Monthly Pattern</span>
+                <span className="text-sm font-medium">Patrón Mensual Gratis</span>
               </li>
               <li className="flex items-center space-x-2">
                 <div className="bg-white p-1 rounded-full"><Users className="h-4 w-4 text-primary" /></div>
-                <span className="text-sm font-medium">Private Community</span>
+                <span className="text-sm font-medium">Comunidad Privada</span>
               </li>
               <li className="flex items-center space-x-2">
                 <div className="bg-white p-1 rounded-full"><Sparkles className="h-4 w-4 text-primary" /></div>
-                <span className="text-sm font-medium">Priority Support</span>
+                <span className="text-sm font-medium">Soporte Prioritario</span>
               </li>
               <li className="flex items-center space-x-2">
                 <div className="bg-white p-1 rounded-full"><Crown className="h-4 w-4 text-primary" /></div>
-                <span className="text-sm font-medium">Advanced Tutorials</span>
+                <span className="text-sm font-medium">Tutoriales Avanzados</span>
               </li>
             </ul>
             <Button asChild size="lg" className="rounded-2xl px-12 bg-accent hover:bg-accent/90">
-              <Link href="/club">Join The Club</Link>
+              <Link href="/club">Unirme al Club</Link>
             </Button>
           </div>
           <div className="flex-1 relative h-[350px] w-full rounded-2xl overflow-hidden shadow-xl">
              <Image
                 src={PlaceHolderImages.find(i => i.id === 'club-benefit')?.imageUrl || ''}
-                alt="Club membership benefits"
+                alt="Beneficios del club"
                 fill
                 className="object-cover"
                 data-ai-hint="sewing community"

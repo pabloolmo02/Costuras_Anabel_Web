@@ -33,27 +33,27 @@ export interface Post {
 const MOCK_PRODUCTS: Product[] = [
   {
     id: 'pat-001',
-    title: 'Floral Summer Dress',
+    title: 'Vestido de Verano Floral',
     price: 12.90,
-    description: 'A romantic summer dress pattern with puff sleeves.',
+    description: 'Un patrón de vestido veraniego romántico con mangas abullonadas.',
     category: 'pattern',
     imageUrl: PlaceHolderImages.find(i => i.id === 'pattern-dress')?.imageUrl || '',
     fileUrl: '#'
   },
   {
     id: 'pat-002',
-    title: 'Vintage A-Line Skirt',
+    title: 'Falda Vintage en A',
     price: 9.50,
-    description: 'Classic high-waisted skirt pattern.',
+    description: 'Patrón clásico de falda de talle alto.',
     category: 'pattern',
     imageUrl: PlaceHolderImages.find(i => i.id === 'pattern-skirt')?.imageUrl || '',
     fileUrl: '#'
   },
   {
     id: 'course-001',
-    title: 'Sewing Fundamentals',
+    title: 'Fundamentos de Costura',
     price: 49.00,
-    description: 'Learn everything from threading a machine to your first garment.',
+    description: 'Aprende desde cómo enhebrar la máquina hasta confeccionar tu primera prenda.',
     category: 'course',
     imageUrl: PlaceHolderImages.find(i => i.id === 'course-beginner')?.imageUrl || '',
     fileUrl: '#'
@@ -63,16 +63,16 @@ const MOCK_PRODUCTS: Product[] = [
 const MOCK_POSTS: Post[] = [
   {
     id: 'post-001',
-    title: 'How to thread your machine',
-    content: 'Tutorial on machine basics.',
+    title: 'Cómo enhebrar tu máquina',
+    content: 'Tutorial sobre los conceptos básicos de la máquina de coser.',
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     isPremiumOnly: false,
     imageUrl: PlaceHolderImages.find(i => i.id === 'course-beginner')?.imageUrl
   },
   {
     id: 'post-002',
-    title: 'Advanced French Seams',
-    content: 'Mastering high-end finishes.',
+    title: 'Costuras Francesas Avanzadas',
+    content: 'Dominando acabados de alta gama.',
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     isPremiumOnly: true,
     imageUrl: PlaceHolderImages.find(i => i.id === 'course-advanced')?.imageUrl
@@ -82,17 +82,15 @@ const MOCK_POSTS: Post[] = [
 // Mock Service Functions
 export const firebaseAuth = {
   signInWithGoogle: async (): Promise<User> => {
-    // In real SDK: await signInWithPopup(auth, provider);
     return {
       uid: 'user-123',
       email: 'anabel.fan@example.com',
-      displayName: 'Sewing Enthusiast',
+      displayName: 'Entusiasta de la Costura',
       isPremium: false,
       purchasedPatterns: []
     };
   },
   signOut: async () => {
-    // In real SDK: await signOut(auth);
     return true;
   }
 };
@@ -105,14 +103,14 @@ export const firestore = {
     return MOCK_POSTS;
   },
   updateUserPremiumStatus: async (uid: string, status: boolean) => {
-    console.log(`Updating premium for ${uid} to ${status}`);
+    console.log(`Actualizando premium para ${uid} a ${status}`);
     return true;
   }
 };
 
 export const storage = {
   uploadFile: async (file: File) => {
-    console.log('Uploading...', file.name);
+    console.log('Subiendo...', file.name);
     return `https://storage.mock/${file.name}`;
   }
 };

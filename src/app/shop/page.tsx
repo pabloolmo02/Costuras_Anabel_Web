@@ -31,17 +31,21 @@ export default function Shop() {
   const handleAddToCart = (product: Product) => {
     addToCart(product);
     toast({
-      title: "Added to cart",
-      description: `${product.title} has been added to your bag.`,
+      title: "Añadido al carrito",
+      description: `${product.title} se ha añadido a tu bolsa.`,
     });
+  };
+
+  const translateCategory = (cat: string) => {
+    return cat === 'pattern' ? 'Patrón' : 'Curso';
   };
 
   return (
     <div className="container mx-auto px-4 py-12">
       <header className="mb-12 text-center">
-        <h1 className="text-5xl font-headline text-primary mb-4">The Pattern Shop</h1>
+        <h1 className="text-5xl font-headline text-primary mb-4">La Tienda de Patrones</h1>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          Expertly drafted patterns for dresses, tops, and accessories. Each pattern includes detailed instructions for a perfect finish.
+          Patrones diseñados por expertos para vestidos, tops y accesorios. Cada patrón incluye instrucciones detalladas para un acabado perfecto.
         </p>
       </header>
 
@@ -52,28 +56,28 @@ export default function Shop() {
             onClick={() => setFilter('all')}
             className="rounded-xl px-6"
           >
-            All Items
+            Todos
           </Button>
           <Button 
             variant={filter === 'pattern' ? 'default' : 'ghost'} 
             onClick={() => setFilter('pattern')}
             className="rounded-xl px-6"
           >
-            Patterns
+            Patrones
           </Button>
           <Button 
             variant={filter === 'course' ? 'default' : 'ghost'} 
             onClick={() => setFilter('course')}
             className="rounded-xl px-6"
           >
-            Courses
+            Cursos
           </Button>
         </div>
 
         <div className="relative w-full md:w-96">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input 
-            placeholder="Search patterns..." 
+            placeholder="Buscar patrones..." 
             className="pl-10 rounded-2xl border-none bg-white shadow-sm"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -93,7 +97,7 @@ export default function Shop() {
               />
               <div className="absolute top-4 left-4">
                 <Badge variant="secondary" className="rounded-full bg-white/90 text-primary capitalize">
-                  {product.category}
+                  {translateCategory(product.category)}
                 </Badge>
               </div>
             </div>
@@ -109,7 +113,7 @@ export default function Shop() {
                   className="rounded-2xl"
                   size="sm"
                 >
-                  <ShoppingBag className="mr-2 h-4 w-4" /> Add
+                  <ShoppingBag className="mr-2 h-4 w-4" /> Añadir
                 </Button>
               </div>
             </div>
@@ -119,7 +123,7 @@ export default function Shop() {
 
       {filteredProducts.length === 0 && (
         <div className="text-center py-20">
-          <p className="text-muted-foreground">No items found matching your search.</p>
+          <p className="text-muted-foreground">No se encontraron artículos que coincidan con tu búsqueda.</p>
         </div>
       )}
     </div>

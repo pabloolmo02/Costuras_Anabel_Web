@@ -37,10 +37,10 @@ export default function Cart() {
       <div className="container mx-auto px-4 py-20 text-center">
         <div className="bg-secondary/30 p-12 rounded-2xl max-w-md mx-auto">
           <ShoppingBag className="h-16 w-16 text-muted-foreground mx-auto mb-6" />
-          <h2 className="text-3xl font-headline text-primary mb-4">Your bag is empty</h2>
-          <p className="text-muted-foreground mb-8">Ready to start your next sewing adventure? Check out our latest patterns.</p>
+          <h2 className="text-3xl font-headline text-primary mb-4">Tu bolsa está vacía</h2>
+          <p className="text-muted-foreground mb-8">¿Lista para comenzar tu próxima aventura de costura? Echa un vistazo a nuestros últimos patrones.</p>
           <Button asChild className="rounded-2xl px-10">
-            <Link href="/shop">Go to Shop</Link>
+            <Link href="/shop">Ir a la Tienda</Link>
           </Button>
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function Cart() {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-headline text-primary mb-12">Your Sewing Bag</h1>
+      <h1 className="text-4xl font-headline text-primary mb-12">Tu Bolsa de Costura</h1>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         {/* Cart Items */}
@@ -61,7 +61,7 @@ export default function Cart() {
               </div>
               <div className="flex-1">
                 <h3 className="text-lg font-bold">{item.title}</h3>
-                <p className="text-sm text-muted-foreground capitalize">{item.category}</p>
+                <p className="text-sm text-muted-foreground capitalize">{item.category === 'pattern' ? 'Patrón' : 'Curso'}</p>
                 <div className="mt-2 text-primary font-bold">{item.price.toFixed(2)}€</div>
               </div>
               <button 
@@ -75,21 +75,21 @@ export default function Cart() {
           
           <Button asChild variant="ghost" className="text-muted-foreground">
             <Link href="/shop" className="flex items-center">
-              <ChevronLeft className="mr-2 h-4 w-4" /> Continue Shopping
+              <ChevronLeft className="mr-2 h-4 w-4" /> Continuar comprando
             </Link>
           </Button>
         </div>
 
         {/* Summary */}
         <div className="bg-white p-8 rounded-2xl shadow-subtle h-fit space-y-6">
-          <h2 className="text-xl font-bold border-b pb-4">Order Summary</h2>
+          <h2 className="text-xl font-bold border-b pb-4">Resumen del Pedido</h2>
           <div className="space-y-4">
             <div className="flex justify-between">
               <span className="text-muted-foreground">Subtotal</span>
               <span>{totalPrice.toFixed(2)}€</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Taxes</span>
+              <span className="text-muted-foreground">Impuestos</span>
               <span>0.00€</span>
             </div>
             <div className="flex justify-between text-xl font-bold pt-4 border-t text-primary">
@@ -103,15 +103,15 @@ export default function Cart() {
             onClick={handleCheckout}
             disabled={isProcessing}
           >
-            {isProcessing ? 'Processing...' : (
+            {isProcessing ? 'Procesando...' : (
               <span className="flex items-center">
-                <CreditCard className="mr-2 h-4 w-4" /> Secure Checkout
+                <CreditCard className="mr-2 h-4 w-4" /> Pago Seguro
               </span>
             )}
           </Button>
           
           <p className="text-[10px] text-center text-muted-foreground">
-            Payments processed securely by MockPay. By clicking checkout you agree to our terms of service.
+            Pagos procesados de forma segura por MockPay. Al hacer clic en pagar, aceptas nuestros términos de servicio.
           </p>
         </div>
       </div>
@@ -120,14 +120,14 @@ export default function Cart() {
       <Dialog open={showCheckout} onOpenChange={setShowCheckout}>
         <DialogContent className="rounded-2xl">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-headline text-primary">Thank you for your order!</DialogTitle>
+            <DialogTitle className="text-2xl font-headline text-primary">¡Gracias por tu pedido!</DialogTitle>
             <DialogDescription className="py-4">
-              Your transaction was successful. You will receive an email shortly with the download links for your patterns.
+              Tu transacción ha sido exitosa. Recibirás un correo electrónico en breve con los enlaces de descarga para tus patrones.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button className="w-full rounded-2xl" onClick={() => setShowCheckout(false)}>
-              Back to Home
+              Volver al Inicio
             </Button>
           </DialogFooter>
         </DialogContent>
