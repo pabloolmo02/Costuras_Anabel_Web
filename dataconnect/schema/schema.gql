@@ -1,0 +1,52 @@
+type User @table {
+  displayName: String!
+  email: String!
+  userType: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  profilePictureUrl: String
+  bio: String
+}
+
+type TailorProfile @table {
+  user: User!
+  businessName: String!
+  servicesOffered: [String!]!
+  contactEmail: String!
+  businessAddress: String
+  websiteUrl: String
+  averageLeadTime: String
+}
+
+type PortfolioItem @table {
+  tailorProfile: TailorProfile!
+  title: String!
+  imageUrl: String!
+  createdAt: Timestamp!
+  description: String
+  category: String
+}
+
+type Order @table {
+  client: User!
+  tailorProfile: TailorProfile!
+  orderDate: Date!
+  dueDate: Date!
+  status: String!
+  createdAt: Timestamp!
+  description: String
+  measurements: String
+  fabricDetails: String
+  price: Float
+}
+
+type Appointment @table {
+  client: User!
+  tailorProfile: TailorProfile!
+  appointmentDate: Date!
+  appointmentTime: String!
+  status: String!
+  createdAt: Timestamp!
+  notes: String
+  purpose: String
+}

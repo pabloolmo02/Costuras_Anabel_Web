@@ -1,13 +1,31 @@
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore, collection, getDocs, doc, getDoc } from 'firebase/firestore';
 
-import { PlaceHolderImages } from './placeholder-images';
+const firebaseConfig = {
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+};
 
-// Mock types
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+const auth = getAuth(app);
+const db = getFirestore(app);
+
 export interface User {
   uid: string;
   email: string;
   displayName: string;
   isPremium: boolean;
+  isAdmin?: boolean;
   purchasedPatterns: string[];
+  stripeSubscriptionId?: string;
+  stripeCustomerId?: string;
+  cancelAtPeriodEnd?: boolean;
 }
 
 export interface Product {
@@ -15,102 +33,46 @@ export interface Product {
   title: string;
   price: number;
   description: string;
-  category: 'pattern' | 'course';
+  category: 'pattern' | 'course' | 'tutorial' | 'kit' | 'article';
+  stock?: number;
+  fecha_publicacion?: string;
   imageUrl: string;
+  additionalImages?: string[];
   fileUrl: string;
+  videoUrls?: string[];
+  isClubIncluded?: boolean;
+  isCustomizable?: boolean;
 }
 
-export interface Post {
-  id: string;
-  title: string;
-  content: string;
-  videoUrl: string;
-  isPremiumOnly: boolean;
-  imageUrl?: string;
-}
-
-// Initial Mock Data
-const MOCK_PRODUCTS: Product[] = [
-  {
-    id: 'pat-001',
-    title: 'Vestido de Verano Floral',
-    price: 12.90,
-    description: 'Un patrón de vestido veraniego romántico con mangas abullonadas.',
-    category: 'pattern',
-    imageUrl: PlaceHolderImages.find(i => i.id === 'pattern-dress')?.imageUrl || '',
-    fileUrl: '#'
-  },
-  {
-    id: 'pat-002',
-    title: 'Falda Vintage en A',
-    price: 9.50,
-    description: 'Patrón clásico de falda de talle alto.',
-    category: 'pattern',
-    imageUrl: PlaceHolderImages.find(i => i.id === 'pattern-skirt')?.imageUrl || '',
-    fileUrl: '#'
-  },
-  {
-    id: 'course-001',
-    title: 'Fundamentos de Costura',
-    price: 49.00,
-    description: 'Aprende desde cómo enhebrar la máquina hasta confeccionar tu primera prenda.',
-    category: 'course',
-    imageUrl: PlaceHolderImages.find(i => i.id === 'course-beginner')?.imageUrl || '',
-    fileUrl: '#'
-  }
-];
-
-const MOCK_POSTS: Post[] = [
-  {
-    id: 'post-001',
-    title: 'Cómo enhebrar tu máquina',
-    content: 'Tutorial sobre los conceptos básicos de la máquina de coser.',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    isPremiumOnly: false,
-    imageUrl: PlaceHolderImages.find(i => i.id === 'course-beginner')?.imageUrl
-  },
-  {
-    id: 'post-002',
-    title: 'Costuras Francesas Avanzadas',
-    content: 'Dominando acabados de alta gama.',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    isPremiumOnly: true,
-    imageUrl: PlaceHolderImages.find(i => i.id === 'course-advanced')?.imageUrl
-  }
-];
-
-// Mock Service Functions
-export const firebaseAuth = {
-  signInWithGoogle: async (): Promise<User> => {
-    return {
-      uid: 'user-123',
-      email: 'anabel.fan@example.com',
-      displayName: 'Entusiasta de la Costura',
-      isPremium: false,
-      purchasedPatterns: []
-    };
-  },
-  signOut: async () => {
-    return true;
-  }
+export const isPublished = (product: Product): boolean => {
+  if (!product.fecha_publicacion) return true;
+  return new Date(product.fecha_publicacion) <= new Date();
 };
+
+export const firebaseClient = { auth, db };
+export { auth };
+
+export interface DiscountStore {
+  id: string;
+  name: string;
+  codes: { label: string; code: string }[];
+}
 
 export const firestore = {
   getProducts: async (): Promise<Product[]> => {
-    return MOCK_PRODUCTS;
+    const snapshot = await getDocs(collection(db, 'products'));
+    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
   },
-  getPosts: async (): Promise<Post[]> => {
-    return MOCK_POSTS;
+  getProduct: async (id: string): Promise<Product | null> => {
+    const docRef = doc(db, 'products', id);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      return { id: docSnap.id, ...docSnap.data() } as Product;
+    }
+    return null;
   },
-  updateUserPremiumStatus: async (uid: string, status: boolean) => {
-    console.log(`Actualizando premium para ${uid} a ${status}`);
-    return true;
-  }
-};
-
-export const storage = {
-  uploadFile: async (file: File) => {
-    console.log('Subiendo...', file.name);
-    return `https://storage.mock/${file.name}`;
+  getDiscountCodes: async (): Promise<DiscountStore[]> => {
+    const snapshot = await getDocs(collection(db, 'discountCodes'));
+    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as DiscountStore));
   }
 };

@@ -1,0 +1,51 @@
+mutation CreateUser($displayName: String!, $email: String!, $userType: String!, $phoneNumber: String, $profilePictureUrl: String, $bio: String) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  user_insert(data: {
+    displayName: $displayName,
+    email: $email,
+    userType: $userType,
+    createdAt_expr: "request.time",
+    phoneNumber: $phoneNumber,
+    profilePictureUrl: $profilePictureUrl,
+    bio: $bio
+  })
+}
+
+query GetMyTailorProfile @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  tailorProfiles(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    businessName
+    servicesOffered
+    contactEmail
+    businessAddress
+    websiteUrl
+    averageLeadTime
+  }
+}
+
+mutation CreateAppointment($tailorProfileId: UUID!, $appointmentDate: Date!, $appointmentTime: String!, $notes: String, $purpose: String) @auth(level: USER) {
+  appointment_insert(data: {
+    clientId_expr: "auth.uid",
+    tailorProfileId: $tailorProfileId,
+    appointmentDate: $appointmentDate,
+    appointmentTime: $appointmentTime,
+    status: "Pending",
+    createdAt_expr: "request.time",
+    notes: $notes,
+    purpose: $purpose
+  })
+}
+
+query ListMyOrders @auth(level: USER) {
+  orders(where: {clientId: {eq_expr: "auth.uid"}}) {
+    id
+    orderDate
+    dueDate
+    status
+    description
+    price
+    tailorProfile {
+      businessName
+      contactEmail
+    }
+  }
+}

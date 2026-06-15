@@ -6,13 +6,17 @@ import { Product } from '@/lib/firebase';
 
 interface CartItem extends Product {
   quantity: number;
+  initial?: string;
 }
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: Product) => void;
+  addToCart: (product: Product, initial?: string) => void;
   removeFromCart: (id: string) => void;
   clearCart: () => void;
+  isInCart: (id: string) => boolean;
+  subtotalPrice: number;
+  taxPrice: number;
   totalPrice: number;
   itemCount: number;
 }
@@ -21,16 +25,27 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
 
-  const addToCart = (product: Product) => {
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('costuras_cart');
+      if (saved) setCart(JSON.parse(saved));
+    } catch (e) {}
+    setIsLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem('costuras_cart', JSON.stringify(cart));
+    }
+  }, [cart, isLoaded]);
+
+  const addToCart = (product: Product, initial?: string) => {
     setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-      return [...prev, { ...product, quantity: 1 }];
+      // Si ya está en el carrito, no hacer nada
+      if (prev.find((item) => item.id === product.id)) return prev;
+      return [...prev, { ...product, quantity: 1, initial }];
     });
   };
 
@@ -40,11 +55,15 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const clearCart = () => setCart([]);
 
-  const totalPrice = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const itemCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const isInCart = (id: string) => cart.some((item) => item.id === id);
+
+  const subtotalPrice = cart.reduce((acc, item) => acc + item.price + (item.initial?.trim() ? 6 : 0), 0); // Precio base de los patrones
+  const taxPrice = subtotalPrice * 0.21;
+  const totalPrice = subtotalPrice + taxPrice;
+  const itemCount = cart.length; // 1 unidad por patrón
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, totalPrice, itemCount }}>
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, isInCart, subtotalPrice, taxPrice, totalPrice, itemCount }}>
       {children}
     </CartContext.Provider>
   );

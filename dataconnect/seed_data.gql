@@ -1,0 +1,72 @@
+mutation CreateSeedData @transaction @auth(level: PUBLIC, insecureReason: "This is a seed data mutation and is safe to be public") {
+  user_insertMany(data: [
+    {
+      id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      displayName: "Client User",
+      email: "client@example.com",
+      userType: "client",
+      createdAt: "2023-01-01T00:00:00Z"
+    },
+    {
+      id: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+      displayName: "Tailor User",
+      email: "tailor@example.com",
+      userType: "tailor",
+      createdAt: "2023-01-01T00:00:00Z"
+    }
+  ])
+  tailorProfile_insert(data: {
+    id: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+    userId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+    businessName: "The Fine Stitch",
+    servicesOffered: ["Dressmaking", "Alterations", "Custom Design"],
+    contactEmail: "info@finestitch.com",
+    businessAddress: "123 Fashion Lane, Style City",
+    websiteUrl: "https://www.finestitch.com",
+    averageLeadTime: "2-3 weeks"
+  })
+  portfolioItem_insertMany(data: [
+    {
+      id: "d4e5f6a7-b8c9-0123-4567-890abcdef012",
+      tailorProfileId: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+      title: "Elegant Evening Gown",
+      imageUrl: "https://example.com/gown.jpg",
+      createdAt: "2023-03-15T10:00:00Z",
+      description: "A beautifully crafted evening gown for a special occasion.",
+      category: "Evening Wear"
+    },
+    {
+      id: "e5f6a7b8-c9d0-1234-5678-90abcdef0123",
+      tailorProfileId: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+      title: "Bespoke Suit",
+      imageUrl: "https://example.com/suit.jpg",
+      createdAt: "2023-04-20T11:30:00Z",
+      description: "A custom-tailored suit for business and formal events.",
+      category: "Men's Wear"
+    }
+  ])
+  appointment_insert(data: {
+    id: "f6a7b8c9-d0e1-2345-6789-0abcdef01234",
+    clientId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    tailorProfileId: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+    appointmentDate: "2023-05-01",
+    appointmentTime: "14:00",
+    status: "scheduled",
+    createdAt: "2023-04-25T09:00:00Z",
+    notes: "Initial consultation for wedding dress.",
+    purpose: "Consultation"
+  })
+  order_insert(data: {
+    id: "1a2b3c4d-5e6f-7890-abcd-ef0123456789",
+    clientId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    tailorProfileId: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+    orderDate: "2023-05-05",
+    dueDate: "2023-06-05",
+    status: "pending",
+    createdAt: "2023-05-05T10:00:00Z",
+    description: "Wedding dress creation.",
+    measurements: "Bust: 34, Waist: 26, Hip: 36",
+    fabricDetails: "Silk satin, lace overlay",
+    price: 2500.00
+  })
+}

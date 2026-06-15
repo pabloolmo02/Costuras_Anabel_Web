@@ -1,23 +1,28 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 60 40% 92%; /* Warm Beige #F5F5DC -ish */
-    --foreground: 0 0% 20%;   /* Dark Charcoal #333333 */
+    --background: 0 0% 100%;
+    /* Pure White */
+    --foreground: 0 0% 20%;
+    /* Dark Charcoal #333333 */
     --card: 0 0% 100%;
     --card-foreground: 0 0% 20%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 20%;
-    --primary: 348 58% 43%;   /* Deep Rose #AC2E47 */
+    --primary: 348 58% 43%;
+    /* Deep Rose #AC2E47 */
     --primary-foreground: 343 100% 96%;
-    --secondary: 355 100% 96%; /* Soft Pastel Pink #FFE4E6 */
+    --secondary: 355 100% 96%;
+    /* Soft Pastel Pink #FFE4E6 */
     --secondary-foreground: 348 58% 43%;
     --muted: 60 20% 88%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 327 88% 59%;    /* Vibrant Berry #F23DA0 */
+    --muted-foreground: 0 0% 35%;
+    /* Darkened from 45% to pass WCAG contrast */
+    --accent: 327 88% 59%;
+    /* Vibrant Berry #F23DA0 */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
@@ -32,10 +37,17 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground font-body;
   }
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-headline;
   }
 }

@@ -4,7 +4,9 @@ import './globals.css';
 import {AuthProvider} from '@/context/AuthContext';
 import {CartProvider} from '@/context/CartContext';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import {Toaster} from '@/components/ui/toaster';
+import CookieBanner from '@/components/CookieBanner';
 
 export const metadata: Metadata = {
   title: "Costuras Anabel | Costura y Patrones",
@@ -27,8 +29,10 @@ export default function RootLayout({
         <AuthProvider>
           <CartProvider>
             <Navbar />
-            <main>{children}</main>
+            <main className="flex flex-col flex-1">{children}</main>
+            <Footer />
             <Toaster />
+            <CookieBanner />
           </CartProvider>
         </AuthProvider>
       </body>
