@@ -39,6 +39,7 @@ export interface Product {
   imageUrl: string;
   additionalImages?: string[];
   fileUrl: string;
+  fileUrls?: string[];
   videoUrls?: string[];
   isClubIncluded?: boolean;
   isCustomizable?: boolean;

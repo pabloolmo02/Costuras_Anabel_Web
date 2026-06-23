@@ -42,6 +42,7 @@ export default function AdminPanel() {
   const [fechaPublicacion, setFechaPublicacion] = useState('');
 
   const [fileUrl, setFileUrl] = useState('');
+  const [fileUrls, setFileUrls] = useState<string[]>(['']);
   const [isClubIncluded, setIsClubIncluded] = useState(false);
   const [isCustomizable, setIsCustomizable] = useState(false);
 
@@ -124,6 +125,7 @@ export default function AdminPanel() {
     setStock('0');
     setFechaPublicacion('');
     setFileUrl('');
+    setFileUrls(['']);
     setIsClubIncluded(false);
     setIsCustomizable(false);
     setVideoUrls(['']);
@@ -139,6 +141,7 @@ export default function AdminPanel() {
     setStock(p.stock != null ? p.stock.toString() : '0');
     setFechaPublicacion(p.fecha_publicacion ? new Date(new Date(p.fecha_publicacion).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '');
     setFileUrl(p.fileUrl || '');
+    setFileUrls(p.fileUrls && p.fileUrls.length > 0 ? p.fileUrls : [p.fileUrl || '']);
     setIsClubIncluded(p.isClubIncluded || false);
     setIsCustomizable(p.isCustomizable || false);
     setVideoUrls(p.videoUrls && p.videoUrls.length > 0 ? p.videoUrls : ['']);
@@ -202,6 +205,7 @@ export default function AdminPanel() {
       const coverImageUrl = finalImages.find(img => img.isCover)?.url || finalImages[0]?.url || '';
       const additionalImages = finalImages.filter(img => img.url !== coverImageUrl).map(img => img.url);
       const cleanVideoUrls = videoUrls.filter(v => v.trim() !== '');
+      const cleanFileUrls = fileUrls.filter(v => v.trim() !== '');
 
       const publishDate = fechaPublicacion ? new Date(fechaPublicacion).toISOString() : '';
 
@@ -214,7 +218,8 @@ export default function AdminPanel() {
         fecha_publicacion: publishDate,
         imageUrl: coverImageUrl,
         additionalImages,
-        fileUrl,
+        fileUrl: cleanFileUrls.length > 0 ? cleanFileUrls[0] : '',
+        fileUrls: cleanFileUrls,
         videoUrls: cleanVideoUrls,
         isClubIncluded: category === 'tutorial' ? true : isClubIncluded,
         isCustomizable: category === 'kit' ? isCustomizable : false,
@@ -471,9 +476,27 @@ export default function AdminPanel() {
                     <Label htmlFor="description">Descripción</Label>
                     <Textarea id="description" rows={5} value={description} onChange={e => setDescription(e.target.value)} />
                   </div>
-                  <div>
-                    <Label htmlFor="fileUrl">Enlace al Patrón PDF (Google Drive)</Label>
-                    <Input id="fileUrl" value={fileUrl} onChange={e => setFileUrl(e.target.value)} placeholder="https://..." />
+                  <div className="space-y-3">
+                    <Label>Enlaces a los Patrones PDF (Google Drive)</Label>
+                    {fileUrls.map((url, idx) => (
+                      <div key={idx} className="flex gap-2 items-center">
+                        <Input value={url} onChange={e => {
+                          const newUrls = [...fileUrls];
+                          newUrls[idx] = e.target.value;
+                          setFileUrls(newUrls);
+                        }} placeholder="https://..." />
+                        <Button type="button" variant="ghost" size="icon" className="text-destructive" onClick={() => {
+                          if (fileUrls.length > 1) {
+                            setFileUrls(fileUrls.filter((_, i) => i !== idx));
+                          }
+                        }}>
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    ))}
+                    <Button type="button" variant="outline" size="sm" onClick={() => setFileUrls([...fileUrls, ''])}>
+                      <Plus className="w-4 h-4 mr-2" /> Añadir otro enlace PDF
+                    </Button>
                   </div>
                   
                   <div className="space-y-3 pt-4 border-t border-border">

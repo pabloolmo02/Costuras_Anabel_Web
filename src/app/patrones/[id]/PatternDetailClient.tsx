@@ -167,14 +167,29 @@ export default function PatternDetailClient({ product }: { product: Product }) {
                 <Crown className="w-5 h-5" /> Ya tienes acceso al contenido digital
               </div>
               <div className="space-y-4">
-                {product.fileUrl && product.fileUrl.trim() !== '' && (
-                  <Button 
-                    size="lg" 
-                    className="w-full text-lg h-14 rounded-2xl bg-green-600 hover:bg-green-700 shadow-md"
-                    onClick={() => window.open(product.fileUrl, '_blank')}
-                  >
-                    <ExternalLink className="mr-2 h-5 w-5" /> Abrir Patrón (PDF)
-                  </Button>
+                {(product.fileUrls && product.fileUrls.length > 0) ? (
+                  product.fileUrls.map((url, idx) => (
+                    url.trim() !== '' && (
+                      <Button 
+                        key={idx}
+                        size="lg" 
+                        className="w-full text-lg h-14 rounded-2xl bg-green-600 hover:bg-green-700 shadow-md"
+                        onClick={() => window.open(url, '_blank')}
+                      >
+                        <ExternalLink className="mr-2 h-5 w-5" /> Abrir Patrón {product.fileUrls!.length > 1 ? `(Parte ${idx + 1})` : '(PDF)'}
+                      </Button>
+                    )
+                  ))
+                ) : (
+                  product.fileUrl && product.fileUrl.trim() !== '' && (
+                    <Button 
+                      size="lg" 
+                      className="w-full text-lg h-14 rounded-2xl bg-green-600 hover:bg-green-700 shadow-md"
+                      onClick={() => window.open(product.fileUrl, '_blank')}
+                    >
+                      <ExternalLink className="mr-2 h-5 w-5" /> Abrir Patrón (PDF)
+                    </Button>
+                  )
                 )}
               </div>
             </div>

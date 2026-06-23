@@ -86,7 +86,7 @@ export async function POST(req: Request) {
       custom_fields: [
         {
           key: 'dni',
-          label: { type: 'custom', custom: 'DNI / NIE / CIF (Para facturación)' },
+          label: { type: 'custom', custom: 'DNI / NIE / Pasaporte (ID de tu país)' },
           type: 'text',
           optional: false,
         }
