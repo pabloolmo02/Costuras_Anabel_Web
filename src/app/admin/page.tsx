@@ -16,6 +16,8 @@ import { Upload, Plus, FileText, CheckCircle2, Trash2, Edit, Tag, Scissors, User
 import { useToast } from '@/hooks/use-toast';
 import imageCompression from 'browser-image-compression';
 import Image from 'next/image';
+import JSZip from 'jszip';
+import { saveAs } from 'file-saver';
 
 export default function AdminPanel() {
   const { user } = useAuth();
@@ -60,6 +62,52 @@ export default function AdminPanel() {
   const [isSearchingUser, setIsSearchingUser] = useState(false);
   const [selectedPatternToAdd, setSelectedPatternToAdd] = useState('');
   const [isUpdatingUser, setIsUpdatingUser] = useState(false);
+
+  // Accounting states
+  const [acctStartDate, setAcctStartDate] = useState('');
+  const [acctEndDate, setAcctEndDate] = useState('');
+  const [isDownloadingPdfs, setIsDownloadingPdfs] = useState(false);
+  const [isDownloadingCsv, setIsDownloadingCsv] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState(0);
+
+  const handleDownloadInvoices = async () => {
+    if (!acctStartDate || !acctEndDate) {
+      toast({ title: 'Error', description: 'Selecciona fecha de inicio y fin', variant: 'destructive' });
+      return;
+    }
+    setIsDownloadingPdfs(true);
+    setDownloadProgress(0);
+    try {
+      const res = await fetch(`/api/admin/accounting/invoices?startDate=${acctStartDate}&endDate=${acctEndDate}`);
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+
+      const zip = new JSZip();
+      const invoices = data.invoices || [];
+      
+      for (let i = 0; i < invoices.length; i++) {
+        const inv = invoices[i];
+        setDownloadProgress(Math.round(((i + 1) / invoices.length) * 100));
+        try {
+          const pdfRes = await fetch(`/api/admin/accounting/download-pdf?url=${encodeURIComponent(inv.pdfUrl)}`);
+          if (!pdfRes.ok) throw new Error('Proxy falló HTTP ' + pdfRes.status);
+          const blob = await pdfRes.blob();
+          zip.file(`${inv.number}.pdf`.replace(/\//g, '-'), blob);
+        } catch (e) {
+          console.error(`Error downloading PDF ${inv.number}`, e);
+        }
+      }
+
+      const content = await zip.generateAsync({ type: 'blob' });
+      saveAs(content, `facturas_${acctStartDate}_al_${acctEndDate}.zip`);
+      toast({ title: 'Éxito', description: 'Facturas descargadas correctamente' });
+    } catch (err: any) {
+      toast({ title: 'Error', description: err.message, variant: 'destructive' });
+    } finally {
+      setIsDownloadingPdfs(false);
+      setDownloadProgress(0);
+    }
+  };
 
   useEffect(() => {
     if (user?.isAdmin) {
@@ -377,11 +425,12 @@ export default function AdminPanel() {
       </div>
 
       <Tabs defaultValue="products" value={activeTab} onValueChange={setActiveTab} className="space-y-8">
-        <TabsList className="grid w-full max-w-3xl grid-cols-4 overflow-x-auto">
+        <TabsList className="grid w-full max-w-4xl grid-cols-5 overflow-x-auto">
           <TabsTrigger value="products">Productos y Club</TabsTrigger>
           <TabsTrigger value="discounts">Descuentos</TabsTrigger>
           <TabsTrigger value="users">Bajas del Club</TabsTrigger>
           <TabsTrigger value="database">Base de Datos</TabsTrigger>
+          <TabsTrigger value="accounting">Contabilidad</TabsTrigger>
         </TabsList>
 
         <TabsContent value="products" className="space-y-10">
@@ -862,6 +911,48 @@ export default function AdminPanel() {
                 </div>
               </div>
             )}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="accounting" className="space-y-10">
+          <div className="bg-white p-6 rounded-lg border shadow-sm max-w-2xl">
+            <h2 className="text-xl font-bold mb-6">Contabilidad y Declaraciones</h2>
+            <div className="space-y-6">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Fecha Inicio</Label>
+                  <Input type="date" value={acctStartDate} onChange={e => setAcctStartDate(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Fecha Fin</Label>
+                  <Input type="date" value={acctEndDate} onChange={e => setAcctEndDate(e.target.value)} />
+                </div>
+              </div>
+              
+              <div className="flex flex-col space-y-4 pt-4 border-t">
+                <Button 
+                  onClick={handleDownloadInvoices} 
+                  disabled={isDownloadingPdfs || !acctStartDate || !acctEndDate}
+                  className="w-full flex items-center justify-center gap-2"
+                >
+                  <FileText className="w-5 h-5" />
+                  {isDownloadingPdfs ? `Descargando... ${downloadProgress}%` : 'Descargar Facturas en PDF (ZIP)'}
+                </Button>
+
+                <Button 
+                  onClick={() => window.location.href = `/api/admin/accounting/transactions?startDate=${acctStartDate}&endDate=${acctEndDate}`}
+                  disabled={isDownloadingCsv || !acctStartDate || !acctEndDate}
+                  variant="outline"
+                  className="w-full flex items-center justify-center gap-2"
+                >
+                  <Search className="w-5 h-5" />
+                  Descargar Transacciones (CSV)
+                </Button>
+                <p className="text-xs text-muted-foreground text-center">
+                  El archivo CSV incluye cálculos de Base Imponible (21%) y separa los cobros de las devoluciones.
+                </p>
+              </div>
+            </div>
           </div>
         </TabsContent>
 
