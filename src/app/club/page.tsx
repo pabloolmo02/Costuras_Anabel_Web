@@ -15,15 +15,14 @@ import { useToast } from '@/hooks/use-toast';
 import DiscountCodes from '@/components/DiscountCodes';
 
 const benefits = [
-  { icon: BookOpen,      text: '1 nuevo tutorial cada semana' },
+  { icon: BookOpen,      text: '3 nuevos tutoriales cada mes' },
   { icon: Download,      text: 'Acceso a patrones exclusivos de pago' },
   { icon: Eye,           text: 'Acceso anticipado — vosotras lo veis antes que nadie' },
   { icon: Sparkles,      text: 'Proyectos de accesorios, ropa de bebé y adultos' },
-  { icon: Download,      text: 'Patrones en PDF para descargar' },
+  { icon: Download,      text: 'Patrones en PDF y en esquema para descargar' },
   { icon: Tag,           text: 'Descuentos en tiendas con las que trabajo' },
   { icon: MessageCircle, text: 'Respuesta inmediata a cualquier duda' },
-  { icon: Heart,         text: 'Comunidad privada en WhatsApp' },
-  { icon: Video,         text: 'Directos de costura' },
+  { icon: Heart,         text: 'Grupo WhatsApp privado' },
 ];
 
 export default function Club() {
@@ -203,8 +202,7 @@ export default function Club() {
               El Club de Costura 🪡
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground max-w-md mx-auto leading-relaxed">
-              He creado este espacio exclusivo para vosotras donde cada semana compartiré un
-              nuevo tutorial, descuentos y mucho más. Solo para las miembros del club 😊
+              He creado este espacio exclusivo para vosotras donde compartiré 3 tutoriales nuevos cada mes, descuentos y mucho más. Solo para las miembros del club 😊
             </p>
           </div>
 
@@ -219,7 +217,7 @@ export default function Club() {
               </p>
               <h2 className="text-xl sm:text-2xl font-headline text-white">Dedal de Oro</h2>
               <div className="text-3xl sm:text-4xl font-bold pt-1">
-                7.99€{' '}
+                5,99€{' '}
                 <span className="text-base sm:text-lg font-normal text-white/60">/ mes</span>
               </div>
             </div>

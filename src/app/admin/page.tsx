@@ -425,7 +425,23 @@ export default function AdminPanel() {
       </div>
 
       <Tabs defaultValue="products" value={activeTab} onValueChange={setActiveTab} className="space-y-8">
-        <TabsList className="grid w-full max-w-4xl grid-cols-5 overflow-x-auto">
+        {/* Menú seleccionable para móviles */}
+        <div className="md:hidden">
+          <select 
+            className="w-full bg-primary/5 border border-primary/20 text-primary font-semibold rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-primary/50"
+            value={activeTab}
+            onChange={(e) => setActiveTab(e.target.value)}
+          >
+            <option value="products">Productos y Club</option>
+            <option value="discounts">Descuentos</option>
+            <option value="users">Bajas del Club</option>
+            <option value="database">Base de Datos</option>
+            <option value="accounting">Contabilidad</option>
+          </select>
+        </div>
+
+        {/* Pestañas horizontales para ordenadores */}
+        <TabsList className="hidden md:grid w-full max-w-4xl grid-cols-5">
           <TabsTrigger value="products">Productos y Club</TabsTrigger>
           <TabsTrigger value="discounts">Descuentos</TabsTrigger>
           <TabsTrigger value="users">Bajas del Club</TabsTrigger>

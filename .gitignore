@@ -48,3 +48,9 @@ service-account.json
 functions/node_modules/
 .DS_Store
 
+
+# Scripts y temporales
+/*.js
+/facturas_trimestre/
+/scripts/
+

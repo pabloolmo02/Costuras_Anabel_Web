@@ -25,6 +25,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'El pago no está completado' }, { status: 400 });
     }
 
+    // Verificar que realmente es una compra del club
+    if (session.metadata?.productId !== 'club' && session.mode !== 'subscription') {
+      return NextResponse.json({ error: 'Esta sesión no corresponde al Club de Costura' }, { status: 400 });
+    }
+
     const userId = session.client_reference_id || session.metadata?.userId;
     if (!userId) {
       return NextResponse.json({ error: 'No se encontró el userId en Stripe' }, { status: 400 });

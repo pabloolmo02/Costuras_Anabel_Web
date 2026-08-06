@@ -44,6 +44,8 @@ export default function Cart() {
           userEmail: user.email,
           items: cart, // Pasamos el carrito completo
           mode: 'payment',
+          successUrl: `${window.location.origin}/cart/success?session_id={CHECKOUT_SESSION_ID}`,
+          cancelUrl: `${window.location.origin}/cart`,
         }),
       });
       

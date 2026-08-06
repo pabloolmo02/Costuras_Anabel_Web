@@ -262,7 +262,7 @@ export default function Home() {
           </h2>
 
           <p className="text-sm text-foreground/75 leading-relaxed">
-            Cada semana compartiré un nuevo tutorial, descuentos en tiendas de telas, mercerías,
+            3 tutoriales nuevos cada mes, descuentos en tiendas de telas, mercerías,
             máquinas de coser… Solo para vosotras 😊
           </p>
 
@@ -274,14 +274,13 @@ export default function Home() {
           {/* Lista: 1 col en xs, 2 cols en sm+ */}
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
-              '1 nuevo tutorial cada semana',
+              '3 nuevos tutoriales cada mes',
               'Acceso a patrones exclusivos',
               'Acceso anticipado a nuevos proyectos',
-              'Patrones en PDF para descargar',
+              'Patrones en PDF y en esquema para descargar',
               'Descuentos en tiendas colaboradoras',
-              'Comunidad privada (grupo WhatsApp)',
+              'Grupo WhatsApp privado',
               'Respuesta inmediata a dudas',
-              'Directos de costura',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm">
                 <CheckCircle className="h-4 w-4 text-primary mt-0.5 shrink-0" />
